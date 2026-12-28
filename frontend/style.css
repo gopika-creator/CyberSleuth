@@ -1,0 +1,631 @@
+
+/* ==========================================
+   CYBERSLEUTH - GLOBAL STYLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* ==========================================
+   MAIN DASHBOARD LAYOUT
+========================================== */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #111c30;
+    border-right: 1px solid #26354d;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.logo {
+    margin-bottom: 35px;
+}
+
+.logo h2 {
+    color: #60a5fa;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.logo p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-nav a {
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar-nav a:hover {
+    background: #1e3a5f;
+    color: #60a5fa;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.sidebar-footer small {
+    display: block;
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px;
+    min-width: 0;
+}
+
+section {
+    margin-bottom: 35px;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    font-size: 22px;
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+section > p {
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    color: #f8fafc;
+}
+
+.dashboard-header p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #142b2a;
+    color: #4ade80;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.status {
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   DASHBOARD STATISTICS
+========================================== */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: #17243a;
+    border: 1px solid #26354d;
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    border-color: #3b82f6;
+    transform: translateY(-3px);
+}
+
+.stat-card h3 {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card h1 {
+    color: #60a5fa;
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   UPLOAD SECTION
+========================================== */
+
+.upload-section {
+    background: #131f33;
+    border: 1px solid #26354d;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.upload-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+input[type="file"] {
+    max-width: 100%;
+    padding: 10px;
+    background: #0b1120;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 7px;
+}
+
+
+/* ==========================================
+   INPUTS AND FORM ELEMENTS
+========================================== */
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    background: #0b1120;
+    color: #e5e7eb;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748b;
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #475569;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    background: #17243a;
+    border: 1px solid #26354d;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #1e2d46;
+}
+
+th {
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    padding: 15px;
+}
+
+td {
+    color: #cbd5e1;
+    font-size: 13px;
+    padding: 15px;
+    border-top: 1px solid #26354d;
+    overflow-wrap: anywhere;
+}
+
+tbody tr:hover {
+    background: #1e2d46;
+}
+
+.hash-cell {
+    max-width: 280px;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   INVESTIGATION MANAGEMENT
+========================================== */
+
+#investigations-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.investigation-card {
+    background: #17243a;
+    border: 1px solid #26354d;
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.investigation-card h3 {
+    color: #60a5fa;
+    margin-bottom: 12px;
+}
+
+.investigation-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.investigation-card label {
+    display: block;
+    color: #93c5fd;
+    font-size: 13px;
+    margin: 15px 0 7px;
+}
+
+.investigation-card select,
+.investigation-card textarea {
+    margin-bottom: 10px;
+}
+
+.investigation-card button {
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   DAY 16 - EVIDENCE MANAGEMENT
+========================================== */
+
+#evidence-section {
+    background: #131f33;
+    border: 1px solid #26354d;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+#evidence-section h2 {
+    color: #60a5fa;
+    font-size: 24px;
+}
+
+#evidence-section h3 {
+    color: #93c5fd;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+
+/* Evidence Registration Form */
+
+.evidence-form {
+    background: #17243a;
+    border: 1px solid #26354d;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 25px;
+    max-width: 750px;
+}
+
+.evidence-form label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.evidence-form input[type="text"],
+.evidence-form select,
+.evidence-form textarea {
+    display: block;
+    width: 100%;
+}
+
+.evidence-form input[type="file"] {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+}
+
+#register-evidence-button {
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: #2563eb;
+}
+
+#register-evidence-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* Evidence Messages */
+
+#evidence-message {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Registered Evidence Records */
+
+.evidence-list {
+    margin-top: 35px;
+}
+
+#refresh-evidence-button {
+    margin-bottom: 5px;
+    background: #334155;
+}
+
+#refresh-evidence-button:hover {
+    background: #475569;
+}
+
+#evidence-table button {
+    padding: 9px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+#evidence-table td {
+    vertical-align: middle;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    border-top: 1px solid #26354d;
+    padding: 20px 0;
+    margin-top: 40px;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #investigations-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar-nav {
+        gap: 5px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .upload-controls button {
+        width: 100%;
+    }
+
+    #evidence-section {
+        padding: 16px;
+    }
+
+    .evidence-form {
+        padding: 16px;
+    }
+
+}
+
+/* ==========================================
+   DAY 27: ADVANCED SECURITY ANALYTICS
+========================================== */
+
+.analytics-panel {
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 25px;
+    color: #e5e7eb;
+}
+
+.analytics-panel h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.analytics-panel h4 {
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.analytics-panel p {
+    line-height: 1.6;
+}
+
+#event-type-analytics,
+#daily-event-analytics,
+#anomalous-user-analytics {
+    margin-top: 18px;
+    overflow-x: auto;
+}
+
+#anomalous-user-analytics table th,
+#anomalous-user-analytics table td {
+    border-bottom: 1px solid #334155;
+    padding: 12px;
+}
+
+#refresh-security-analytics-button {
+    margin-top: 12px;
+    margin-bottom: 12px;
+}

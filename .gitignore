@@ -1,0 +1,35 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pkl
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded and generated files
+uploads/*
+evidence-files/*
+reports/*
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated analysis files
+python-engine/anomaly_results.csv
+python-engine/correlated_events.csv
+python-engine/extracted_features.csv
+python-engine/forensic_timeline.csv
+
+# Temporary test data
+sample-data/hash_test_copy.csv

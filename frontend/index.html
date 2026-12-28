@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSleuth | Digital Forensics Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>CyberSleuth</h2>
+            <p>Digital Forensics Platform</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#upload-section">Upload Security Logs</a>
+            <a href="#anomalies">Anomaly Detection</a>
+            <a href="#investigations-section">Investigations</a>
+            <a href="#investigation-analytics">Investigation Analytics</a>
+            <a href="#evidence-section">Evidence Management</a>
+            <a href="#integrity-analytics-section">Integrity Analytics</a>
+            <a href="#evidence-audit-section">Evidence Audit Dashboard</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>AI-Powered Security Analysis</p>
+            <small>CyberSleuth v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Monitor, analyze and investigate security events.</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status"></span>
+                System Online
+            </div>
+        </header>
+
+        <!-- SECURITY OVERVIEW -->
+        <section id="dashboard">
+            <h2>Security Overview</h2>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Events</h3>
+                    <h1 id="total-events">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Normal Events</h3>
+                    <h1 id="normal-events">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Anomalous Events</h3>
+                    <h1 id="anomaly-events">0</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPLOAD SECURITY LOGS -->
+        <section id="upload-section" class="upload-section">
+            <h2>Upload Security Logs</h2>
+
+            <p>
+                Upload an authorized CSV security log file for AI-powered analysis.
+            </p>
+
+            <div class="upload-controls">
+                <input type="file" id="csv-file" accept=".csv">
+
+                <button id="upload-button" onclick="uploadLogs()">
+                    Upload and Analyze
+                </button>
+            </div>
+
+            <p id="upload-message"></p>
+        </section>
+
+        <!-- UPLOADED FILE RESULTS -->
+        <section id="uploaded-results" style="display: none;">
+            <h2>Uploaded File AI Analysis</h2>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Records</h3>
+                    <h1 id="uploaded-total">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Normal Records</h3>
+                    <h1 id="uploaded-normal">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Anomalies</h3>
+                    <h1 id="uploaded-anomalies">0</h1>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Username</th>
+                            <th>Event Type</th>
+                            <th>Source IP</th>
+                            <th>Device</th>
+                            <th>Analysis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="uploaded-anomaly-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ANOMALY DETECTION -->
+        <section id="anomalies">
+            <h2>Events Flagged for Investigation</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Username</th>
+                            <th>Event Type</th>
+                            <th>Source IP</th>
+                            <th>Device</th>
+                            <th>Analysis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="anomaly-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- INVESTIGATION MANAGEMENT -->
+        <section id="investigations-section">
+
+            <h2>Investigation Management</h2>
+
+            <p>
+                Review flagged events and track their investigation status.
+            </p>
+
+            <!-- DAY 31: SEARCH AND FILTER -->
+            <div class="investigation-controls">
+
+                <h3>Search Investigations</h3>
+
+                <p>
+                    Search using Event ID, Username or Source IP.
+                </p>
+
+                <div class="upload-controls">
+
+                    <input
+                        type="text"
+                        id="investigation-search"
+                        placeholder="Enter Event ID, username or IP..."
+                        maxlength="150"
+                    >
+
+                    <button
+                        type="button"
+                        id="search-investigations-button"
+                    >
+                        Search
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clear-investigation-search"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+                <div class="evidence-controls">
+
+                    <div class="filter-group">
+                        <label for="investigation-severity-filter">
+                            Filter by Severity
+                        </label>
+
+                        <select id="investigation-severity-filter">
+                            <option value="All">All Severities</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="investigation-status-filter">
+                            Filter by Status
+                        </label>
+
+                        <select id="investigation-status-filter">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Under Investigation">
+                                Under Investigation
+                            </option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="investigation-sort">
+                            Sort Investigations
+                        </label>
+
+                        <select id="investigation-sort">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="reset-investigation-filters"
+                    >
+                        Reset Filters
+                    </button>
+
+                </div>
+
+                <p id="investigation-search-message">
+                    All investigation records are displayed.
+                </p>
+
+            </div>
+
+            <div id="investigations-container">
+                <p>Investigation records will appear here.</p>
+            </div>
+
+        </section>
+
+        <!-- DAY 29: INVESTIGATION ACTIVITY HISTORY -->
+        <section id="investigation-history-section">
+
+            <h2>Investigation Activity History</h2>
+
+            <p>
+                View recorded changes to investigation status, severity and notes.
+            </p>
+
+            <div id="investigation-history-container">
+                <p>
+                    Select "View Investigation History" on an investigation card
+                    to see its activity records.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- DAY 28: INVESTIGATION ANALYTICS -->
+        <section id="investigation-analytics">
+
+            <h2>Investigation Analytics Dashboard</h2>
+
+            <p>
+                Monitor investigation progress, severity and resolution status.
+            </p>
+
+            <button
+                type="button"
+                id="refresh-investigation-analytics"
+                onclick="loadInvestigationAnalytics()"
+            >
+                Refresh Analytics
+            </button>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Investigations</h3>
+                    <h1 id="analytics-total">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <h1 id="analytics-pending">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Under Investigation</h3>
+                    <h1 id="analytics-active">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolved</h3>
+                    <h1 id="analytics-resolved">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolution Rate</h3>
+                    <h1 id="analytics-resolution-rate">0%</h1>
+                </div>
+
+            </div>
+
+            <div class="evidence-statistics">
+                <h3>Severity Distribution</h3>
+                <div id="analytics-severity">
+                    Loading severity statistics...
+                </div>
+            </div>
+
+            <div class="evidence-statistics">
+                <h3>Status Distribution</h3>
+                <div id="analytics-status">
+                    Loading status statistics...
+                </div>
+            </div>
+
+            <p id="investigation-analytics-message">
+                Investigation analytics will appear here.
+            </p>
+
+        </section>
+
+        <!-- EVIDENCE MANAGEMENT -->
+        <section id="evidence-section" class="upload-section">
+
+            <h2>Digital Evidence Management</h2>
+
+            <p>
+                Register authorized digital evidence and verify its integrity
+                using SHA-256 hashing.
+            </p>
+
+            <div class="evidence-form">
+
+                <h3>Register New Evidence</h3>
+
+                <label for="evidence-name">Evidence Name</label>
+
+                <input
+                    type="text"
+                    id="evidence-name"
+                    placeholder="Enter evidence name"
+                    maxlength="150"
+                >
+
+                <label for="evidence-type">Evidence Type</label>
+
+                <select id="evidence-type">
+                    <option value="Security Log">Security Log</option>
+                    <option value="CSV File">CSV File</option>
+                    <option value="System File">System File</option>
+                    <option value="Network Log">Network Log</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="evidence-description">Description</label>
+
+                <textarea
+                    id="evidence-description"
+                    placeholder="Describe the evidence"
+                    maxlength="1000"
+                    rows="4"
+                ></textarea>
+
+                <label for="evidence-file">Select Evidence File</label>
+
+                <input type="file" id="evidence-file">
+
+                <button
+                    type="button"
+                    id="register-evidence-button"
+                    onclick="registerEvidence()"
+                >
+                    Register Evidence
+                </button>
+
+                <p id="evidence-message"></p>
+
+            </div>
+
+            <!-- DAY 22: EVIDENCE STATISTICS -->
+            <div class="evidence-statistics">
+
+                <h3>Evidence Dashboard Statistics</h3>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Total Evidence</h3>
+                        <h1 id="total-evidence-count">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Security Logs</h3>
+                        <h1 id="security-log-count">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>CSV Files</h3>
+                        <h1 id="csv-file-count">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>System Files</h3>
+                        <h1 id="system-file-count">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Network Logs</h3>
+                        <h1 id="network-log-count">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Other Evidence</h3>
+                        <h1 id="other-evidence-count">0</h1>
+                    </div>
+
+                </div>
+
+                <p id="evidence-statistics-message">
+                    Evidence statistics will appear here.
+                </p>
+
+            </div>
+
+            <!-- DAY 23: INTEGRITY DASHBOARD -->
+            <div class="evidence-integrity-dashboard">
+
+                <h3>Evidence Integrity Monitoring</h3>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Total Evidence</h3>
+                        <h1 id="integrity-total">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Verified Evidence</h3>
+                        <h1 id="integrity-verified">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Failed Checks</h3>
+                        <h1 id="integrity-failed">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Verification</h3>
+                        <h1 id="integrity-pending">0</h1>
+                    </div>
+
+                </div>
+
+                <p id="integrity-dashboard-message">
+                    Integrity monitoring information will appear here.
+                </p>
+
+            </div>
+
+            <!-- DAY 29: EVIDENCE INTEGRITY VERIFICATION ANALYTICS -->
+            <section id="integrity-analytics-section" class="evidence-statistics">
+
+                <h3>Evidence Integrity Verification Analytics</h3>
+
+                <p>
+                    Review verification totals, success rate, daily verification
+                    activity and the most recent integrity checks.
+                </p>
+
+                <button
+                    type="button"
+                    id="refresh-integrity-analytics"
+                    onclick="loadIntegrityAnalytics()"
+                >
+                    Refresh Integrity Analytics
+                </button>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Total Verifications</h3>
+                        <h1 id="integrity-analytics-total">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Successful</h3>
+                        <h1 id="integrity-analytics-successful">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Failed</h3>
+                        <h1 id="integrity-analytics-failed">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Success Rate</h3>
+                        <h1 id="integrity-analytics-rate">0%</h1>
+                    </div>
+
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Currently Verified</h3>
+                        <h1 id="integrity-analytics-current-verified">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Currently Failed</h3>
+                        <h1 id="integrity-analytics-current-failed">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Verification</h3>
+                        <h1 id="integrity-analytics-pending">0</h1>
+                    </div>
+
+                </div>
+
+                <div class="evidence-statistics">
+                    <h3>Daily Verification Statistics</h3>
+                    <div id="integrity-daily-statistics">
+                        Daily verification statistics will appear here.
+                    </div>
+                </div>
+
+                <div class="evidence-statistics">
+                    <h3>Recent Verification History</h3>
+                    <div
+                        id="integrity-verification-history"
+                        class="table-container"
+                    >
+                        Recent integrity verification records will appear here.
+                    </div>
+                </div>
+
+                <p id="integrity-analytics-message">
+                    Integrity analytics will appear here.
+                </p>
+
+            </section>
+
+            <!-- REGISTERED EVIDENCE -->
+            <div class="evidence-list">
+
+                <h3>Registered Evidence Records</h3>
+
+                <button
+                    type="button"
+                    id="refresh-evidence-button"
+                    onclick="loadEvidence()"
+                >
+                    Refresh Evidence
+                </button>
+
+                <!-- DAY 32: ADVANCED EVIDENCE SEARCH -->
+                <div class="evidence-search">
+
+                    <h3>Advanced Evidence Search</h3>
+
+                    <p>
+                        Search using Evidence ID, Evidence Name or Original Filename.
+                    </p>
+
+                    <div class="upload-controls">
+
+                        <input
+                            type="text"
+                            id="evidence-search-input"
+                            placeholder="Enter evidence ID, name or filename..."
+                            maxlength="150"
+                        >
+
+                        <button
+                            type="button"
+                            id="search-evidence-button"
+                            onclick="searchEvidence()"
+                        >
+                            Search Evidence
+                        </button>
+
+                        <button
+                            type="button"
+                            id="clear-evidence-search-button"
+                            onclick="clearEvidenceSearch()"
+                        >
+                            Clear Search
+                        </button>
+
+                    </div>
+
+                    <p id="evidence-search-message"></p>
+
+                </div>
+
+                <!-- DAY 32: EVIDENCE FILTERS -->
+                <div class="evidence-controls">
+
+                    <div class="filter-group">
+
+                        <label for="evidence-type-filter">
+                            Filter by Evidence Type
+                        </label>
+
+                        <select id="evidence-type-filter">
+                            <option value="all">All Evidence Types</option>
+                            <option value="Security Log">Security Log</option>
+                            <option value="CSV File">CSV File</option>
+                            <option value="System File">System File</option>
+                            <option value="Network Log">Network Log</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="evidence-integrity-filter">
+                            Filter by Integrity Status
+                        </label>
+
+                        <select id="evidence-integrity-filter">
+                            <option value="all">All Integrity Statuses</option>
+                            <option value="Verified">Verified</option>
+                            <option value="Failed">Failed</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="evidence-sort">Sort Evidence</label>
+
+                        <select id="evidence-sort">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="name-asc">Name (A-Z)</option>
+                            <option value="name-desc">Name (Z-A)</option>
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="reset-evidence-controls-button"
+                    >
+                        Reset Filters
+                    </button>
+
+                </div>
+
+                <p id="evidence-filter-message"></p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Evidence ID</th>
+                                <th>Evidence Name</th>
+                                <th>Original Filename</th>
+                                <th>Evidence Type</th>
+                                <th>SHA-256 Hash</th>
+                                <th>Registered At</th>
+                                <th>Integrity Status</th>
+                                <th>Integrity Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="evidence-table">
+                            <tr>
+                                <td colspan="8">No evidence loaded yet.</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- DAY 34: EVIDENCE ACTIVITY AUDIT DASHBOARD -->
+            <section id="evidence-audit-section">
+
+                <h2>Evidence Activity Audit Dashboard</h2>
+
+                <p>
+                    View the complete recorded activity and audit summary
+                    for registered digital evidence.
+                </p>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Total Activities</h3>
+                        <h1 id="audit-total-activities">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Metadata Analyzed</h3>
+                        <h1 id="audit-metadata-count">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Integrity Verified</h3>
+                        <h1 id="audit-verified-count">0</h1>
+                    </div>
+
+                </div>
+
+                <p id="audit-evidence-name">
+                    Select an evidence record and click View Activity Audit.
+                </p>
+
+                <div class="evidence-statistics">
+
+                    <h3>Activity Summary</h3>
+
+                    <div id="audit-summary-container">
+                        <p>No audit summary loaded.</p>
+                    </div>
+
+                </div>
+
+                <div class="evidence-statistics">
+
+                    <h3>Complete Activity History</h3>
+
+                    <div
+                        id="evidence-audit-history-container"
+                        class="table-container"
+                    >
+                        <p>
+                            Select an evidence record to view its activity history.
+                        </p>
+                    </div>
+
+                </div>
+
+                <p id="evidence-audit-message"></p>
+
+            </section>
+
+        </section>
+
+        <footer>
+            <p>
+                CyberSleuth - AI-Powered Digital Forensics and
+                Cyber Incident Investigation System
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
